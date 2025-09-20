@@ -1,0 +1,472 @@
+/* ==============================================
+   COLORES INSTITUCIONALES ALTALUNA
+   ============================================== */
+:root {
+    /* Colores principales AltaLuna */
+    --altaluna-primary: #1e3a8a;
+    --altaluna-secondary: #3b82f6;
+    --altaluna-accent: #60a5fa;
+    --altaluna-light: #dbeafe;
+    --altaluna-dark: #1e40af;
+    
+    /* Gradientes institucionales */
+    --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+    --gradient-secondary: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+    --gradient-light: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    
+    /* Configuraciones del sidebar */
+    --sidebar-width: 280px;
+    --sidebar-bg: var(--altaluna-primary);
+    --sidebar-hover: var(--altaluna-dark);
+    
+    /* Colores de estado */
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --info: var(--altaluna-secondary);
+    
+    /* Sombras y efectos */
+    --shadow-soft: 0 4px 15px rgba(30, 58, 138, 0.1);
+    --shadow-medium: 0 8px 25px rgba(30, 58, 138, 0.15);
+    --shadow-strong: 0 15px 35px rgba(30, 58, 138, 0.2);
+}
+
+/* ==============================================
+   LAYOUT PRINCIPAL
+   ============================================== */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #334155;
+}
+
+/* ==============================================
+   SIDEBAR INSTITUCIONAL
+   ============================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    background: var(--gradient-primary);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-strong);
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    background: rgba(0,0,0,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.sidebar-header .logo {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.sidebar-header .subtitle {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    margin: 5px 0 0 0;
+    font-weight: 300;
+}
+
+.sidebar-menu {
+    padding: 20px 0;
+    margin: 0;
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin: 2px 15px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 500;
+}
+
+.sidebar-menu a:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar-menu a.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.sidebar-menu a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 3px;
+    background: white;
+    border-radius: 0 3px 3px 0;
+}
+
+.sidebar-menu i {
+    width: 20px;
+    margin-right: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* ==============================================
+   CONTENIDO PRINCIPAL
+   ============================================== */
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.topbar {
+    background: white;
+    padding: 20px 30px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--altaluna-light);
+}
+
+.topbar h5 {
+    color: var(--altaluna-primary);
+    margin: 0;
+    font-weight: 600;
+}
+
+.content-area {
+    padding: 30px;
+}
+
+/* ==============================================
+   COMPONENTES REUTILIZABLES
+   ============================================== */
+.altaluna-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(30, 58, 138, 0.08);
+    transition: all 0.3s ease;
+}
+
+.altaluna-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.altaluna-gradient {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.altaluna-gradient-light {
+    background: var(--gradient-light);
+    color: var(--altaluna-primary);
+}
+
+/* ==============================================
+   BOTONES INSTITUCIONALES
+   ============================================== */
+.btn-altaluna {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-altaluna:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+    color: white;
+}
+
+.btn-altaluna-outline {
+    background: transparent;
+    border: 2px solid var(--altaluna-primary);
+    color: var(--altaluna-primary);
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-altaluna-outline:hover {
+    background: var(--altaluna-primary);
+    color: white;
+}
+
+/* ==============================================
+   TARJETAS DE ESTADÍSTICAS
+   ============================================== */
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--altaluna-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-primary);
+    opacity: 0.05;
+    border-radius: 50%;
+    transform: translate(30px, -30px);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-soft);
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--altaluna-primary);
+    margin: 0 0 5px 0;
+}
+
+.stat-label {
+    color: #64748b;
+    font-weight: 500;
+    margin: 0;
+}
+
+.stat-sublabel {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin: 5px 0 0 0;
+}
+
+/* ==============================================
+   COLORES ESPECÍFICOS POR TIPO
+   ============================================== */
+.stat-recetas { background: linear-gradient(135deg, var(--altaluna-primary), var(--altaluna-secondary)); }
+.stat-indicaciones { background: linear-gradient(135deg, #059669, #10b981); }
+.stat-estudios { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.stat-certificados { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+
+/* ==============================================
+   TABLAS INSTITUCIONALES
+   ============================================== */
+.altaluna-table {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.altaluna-table .table {
+    margin: 0;
+}
+
+.altaluna-table thead th {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 15px;
+}
+
+.altaluna-table tbody tr:hover {
+    background: var(--altaluna-light);
+}
+
+/* ==============================================
+   FILTROS Y FORMULARIOS
+   ============================================== */
+.filter-section {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-medium);
+}
+
+.filter-section .form-control,
+.filter-section .form-select {
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.filter-section .form-control:focus,
+.filter-section .form-select:focus {
+    border-color: white;
+    box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.15);
+}
+
+.filter-section .form-control::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.filter-section .form-label {
+    color: white;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* ==============================================
+   BADGES INSTITUCIONALES
+   ============================================== */
+.badge-altaluna {
+    background: var(--altaluna-primary);
+    color: white;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+.badge-recetas { background: var(--altaluna-primary); }
+.badge-indicaciones { background: var(--success); }
+.badge-estudios { background: var(--warning); }
+.badge-certificados { background: #7c3aed; }
+
+/* ==============================================
+   ALERTAS INSTITUCIONALES
+   ============================================== */
+.alert-altaluna {
+    background: var(--altaluna-light);
+    border: 1px solid var(--altaluna-accent);
+    color: var(--altaluna-primary);
+    border-radius: 10px;
+    border-left: 4px solid var(--altaluna-primary);
+}
+
+/* ==============================================
+   USER INFO
+   ============================================== */
+.user-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+    color: white;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+/* ==============================================
+   GRÁFICOS Y VISUALIZACIONES
+   ============================================== */
+.chart-container {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 20px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--altaluna-light);
+}
+
+.chart-title {
+    color: var(--altaluna-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ==============================================
+   RESPONSIVE
+   ============================================== */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .content-area {
+        padding: 20px 15px;
+    }
+    
+    .stat-card {
+        margin-bottom: 15px;
+    }
+}
